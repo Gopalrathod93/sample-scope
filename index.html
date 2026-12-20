@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample Scope</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav><b>▰ &nbsp; Signal processing</b> <span>OFFLINE TOOL</span></nav>
+        <h1>Sample Scope</h1>
+        <p>
+          See how a sampled sine wave can look like a different frequency.
+          Compare the input, its samples and the folded signal.
+        </p>
+      </div>
+    </header>
+    <main>
+      <form>
+        <h2>Inputs</h2>
+        <label
+          >Input (Hz)<input
+            type="number"
+            name="hz"
+            value="900"
+            min="0"
+            max="100000"
+            step="0.1"
+            required /></label
+        ><label
+          >Sample rate (Hz)<input
+            type="number"
+            name="rate"
+            value="1000"
+            min="1"
+            max="200000"
+            step="1"
+            required /></label
+        ><label
+          >Phase (degrees)<input
+            type="number"
+            name="phase"
+            value="0"
+            min="-360"
+            max="360"
+            step="1"
+            required /></label
+        ><label
+          >Amplitude (V peak)<input
+            type="number"
+            name="amp"
+            value="2"
+            min="0.01"
+            max="100"
+            step="0.01"
+            required
+        /></label>
+        <div class="row">
+          <button type="reset">Reset example</button
+          ><button class="primary" type="submit">Update</button>
+        </div>
+      </form>
+      <article>
+        <section>
+          <div class="row">
+            <h2>Results</h2>
+            <div>
+              <button id="download" hidden>Save</button>
+              <button id="print">Print</button>
+            </div>
+          </div>
+          <div id="warning" role="alert"></div>
+          <div id="view" aria-live="polite"></div>
+        </section>
+        <section>
+          <h2>Try this</h2>
+          Set the input to 900 Hz and sample at 1,000 Hz. The dots also fit a
+          100 Hz wave. Raise the sample rate to 2,400 Hz and compare.
+          <details>
+            <summary>Method and limits</summary>
+            <p>
+              Subtract the nearest whole multiple of the sampling rate to get
+              the signed alias. Negative frequency reverses the sine phase
+              direction. The display spans 12 sample periods and uses ideal
+              point samples. At exactly half the sample rate the observed
+              amplitude depends on phase.
+            </p>
+          </details>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>
